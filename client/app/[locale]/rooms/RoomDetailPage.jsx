@@ -17,6 +17,8 @@ import JsonLd from "../components/teona/JsonLd";
 import { RoomDetailAnalytics } from "../components/teona/RoomAnalytics";
 import SeoStructuredData from "../components/teona/SeoStructuredData";
 import RoomGallery from "./RoomGallery";
+import OTAChannels from "../components/teona/OTAChannels";
+import { getReviewPlatforms } from "@/lib/reviewPlatforms";
 
 const roomConfig = {
   economy: {
@@ -302,6 +304,12 @@ export default async function RoomDetailPage({ params, roomKey }) {
           </Link>
         </div>
       </section>
+
+        <OTAChannels
+        platforms={getReviewPlatforms()}
+        eyebrow="TEONA HOTEL"
+        title="Değerlendirme Platformları"
+      />
     </main>
   );
 }

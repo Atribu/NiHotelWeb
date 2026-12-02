@@ -19,6 +19,8 @@ import FaqSection from "./components/teona/FaqSection";
 import JsonLd from "./components/teona/JsonLd";
 import RoomSlider from "./components/teona/RoomSlider";
 import SeoStructuredData from "./components/teona/SeoStructuredData";
+import OTAChannels from "./components/teona/OTAChannels";
+import { getReviewPlatforms } from "@/lib/reviewPlatforms";
 
 const introCardEyebrowClassName =
   "text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-white/75";
@@ -370,6 +372,12 @@ export default async function HomePage({ params }) {
         </div>
         <p className="sr-only">{footer("materialNote")}</p>
       </section>
+
+      <OTAChannels
+  platforms={getReviewPlatforms()}
+  eyebrow="TEONA HOTEL"
+  title="Değerlendirme Platformları"
+/>
     </main>
   );
 }

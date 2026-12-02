@@ -8,6 +8,8 @@ import { faqStructuredData } from "@/lib/structuredData";
 import FaqSection from "../components/teona/FaqSection";
 import JsonLd from "../components/teona/JsonLd";
 import SeoStructuredData from "../components/teona/SeoStructuredData";
+import OTAChannels from "../components/teona/OTAChannels";
+import { getReviewPlatforms } from "@/lib/reviewPlatforms";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -158,6 +160,12 @@ export default async function ContactPage({ params }) {
           </div>
         </div>
       </section>
+
+       <OTAChannels
+        platforms={getReviewPlatforms()}
+        eyebrow="TEONA HOTEL"
+        title="Değerlendirme Platformları"
+      />
     </main>
   );
 }
