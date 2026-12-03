@@ -16,6 +16,8 @@ import {
   TrackedRoomLink,
 } from "../components/teona/RoomAnalytics";
 import SeoStructuredData from "../components/teona/SeoStructuredData";
+import OTAChannels from "../components/teona/OTAChannels";
+import { getReviewPlatforms } from "@/lib/reviewPlatforms";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -226,6 +228,12 @@ export default async function RoomsPage({ params }) {
         items={faqItems}
         title={faq("rooms.title")}
       />
+
+      <OTAChannels
+                    platforms={getReviewPlatforms()}
+                    eyebrow="TEONA HOTEL"
+                    title="Değerlendirme Platformları"
+                  />
     </main>
   );
 }

@@ -4,6 +4,8 @@ import { Link } from "@/i18n/navigation";
 import { site } from "@/lib/site";
 import { buildPageMetadata } from "@/lib/seo";
 import SeoStructuredData from "../components/teona/SeoStructuredData";
+import OTAChannels from "../components/teona/OTAChannels";
+import { getReviewPlatforms } from "@/lib/reviewPlatforms";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -110,6 +112,13 @@ export default async function AboutPage({ params }) {
           />
         </div>
       </section>
+
+       <OTAChannels
+              platforms={getReviewPlatforms()}
+              eyebrow="TEONA HOTEL"
+              title="Değerlendirme Platformları"
+            />
+            
     </main>
   );
 }
