@@ -21,6 +21,7 @@ import RoomSlider from "./components/teona/RoomSlider";
 import SeoStructuredData from "./components/teona/SeoStructuredData";
 import OTAChannels from "./components/teona/OTAChannels";
 import { getReviewPlatforms } from "@/lib/reviewPlatforms";
+import OTAReviewChannels from "./components/teona/OTAReviewChannels";
 
 const introCardEyebrowClassName =
   "text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-white/75";
@@ -377,7 +378,7 @@ export default async function HomePage({ params }) {
         <p className="sr-only">{footer("materialNote")}</p>
       </section>
 
-
+    <OTAReviewChannels platforms={getReviewPlatforms()} />
     </main>
   );
 }
