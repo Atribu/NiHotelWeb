@@ -92,10 +92,14 @@ export default async function HomePage({ params }) {
       </section>
 
       <div className="absolute w-full bottom-0"> <BookingBar /></div>
-     
 
+            <OTAChannels
+  platforms={getReviewPlatforms()}
+  eyebrow="TEONA HOTEL"
+  title="Değerlendirme Platformları"
+/>
      
-<section className="relative bg-white px-5 py-20 sm:px-8 md:py-28 lg:px-14 lg:py-32">
+<section className="relative bg-white px-5 py-10 sm:px-8 md:py-12 lg:px-14 lg:py-20">
   <div className="pointer-events-none absolute -left-28 top-4 h-[30rem] w-[30rem] rounded-full border border-[#dec7a6]/35" />
   <div className="pointer-events-none absolute -left-8 top-24 h-[18rem] w-[18rem] rounded-full border border-[#dec7a6]/25" />
   <Image
@@ -373,11 +377,7 @@ export default async function HomePage({ params }) {
         <p className="sr-only">{footer("materialNote")}</p>
       </section>
 
-      <OTAChannels
-  platforms={getReviewPlatforms()}
-  eyebrow="TEONA HOTEL"
-  title="Değerlendirme Platformları"
-/>
+
     </main>
   );
 }

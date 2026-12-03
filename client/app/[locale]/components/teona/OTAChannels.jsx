@@ -2,11 +2,29 @@
 
 import Image from "next/image";
 import {
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { useLocale } from "next-intl";
+
+const logoSizes = {
+  google: "max-h-8 sm:max-h-10 lg:max-h-11",
+  booking: "max-h-14 sm:max-h-16 lg:max-h-20",
+  expedia: "max-h-10 sm:max-h-12 lg:max-h-13",
+  etstur: "max-h-10 sm:max-h-12 lg:max-h-14",
+  airbnb: "max-h-10 sm:max-h-12 lg:max-h-16",
+  tatilsepeti: "max-h-14 sm:max-h-16 lg:max-h-20",
+  tatilbudur: "max-h-12 sm:max-h-14 lg:max-h-16",
+  otelz: "max-h-7 sm:max-h-8 lg:max-h-10",
+  enuygun: "max-h-12 sm:max-h-14 lg:max-h-18",
+  setur: "max-h-10 sm:max-h-12 lg:max-h-16",
+  jolly: "max-h-12 sm:max-h-14 lg:max-h-16",
+  sorgulamax: "max-h-12 sm:max-h-14 lg:max-h-16",
+};
+
+const defaultLogoSize = "max-h-14 sm:max-h-16 lg:max-h-[72px]";
 
 export default function OTAChannels({
   platforms = [],
@@ -16,10 +34,10 @@ export default function OTAChannels({
   const locale = useLocale();
 
 const titles = {
-  tr: "Bizi Online Keşfedin",
-  en: "Discover Us Online",
-  de: "Entdecken Sie uns online",
-  ru: "Откройте для себя наш отель онлайн",
+  tr: "Rezervasyon Platformlarımız",
+  en: "Our Booking Platforms",
+  de: "Unsere Buchungsplattformen",
+  ru: "Наши платформы бронирования",
 };
 
   const title = titles[locale] || titles.tr;
@@ -28,6 +46,9 @@ const titles = {
   const groupRef = useRef(null);
 
   const [isDragging, setIsDragging] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+const [isTouching, setIsTouching] = useState(false);
+const [isFocused, setIsFocused] = useState(false);
   const [sideCopies, setSideCopies] = useState(2);
 
   const groupWidthRef = useRef(0);
@@ -77,6 +98,55 @@ const titles = {
 
     return () => observer.disconnect();
   }, [platforms.length, sideCopies]);
+
+  // Automatically scroll to the next platform every 4 seconds.
+useEffect(() => {
+  if (
+    isDragging ||
+    isHovered ||
+    isTouching ||
+    isFocused ||
+    platforms.length <= 1
+  ) {
+    return;
+  }
+
+  const slider = sliderRef.current;
+  const group = groupRef.current;
+
+  if (!slider || !group) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+
+  const interval = window.setInterval(() => {
+    if (document.hidden || reducedMotion.matches) return;
+
+    const card = group.firstElementChild;
+
+    if (!card) return;
+
+    const cardWidth = card.getBoundingClientRect().width;
+    const gap = parseFloat(
+      window.getComputedStyle(group).columnGap,
+    ) || 0;
+
+    slider.scrollBy({
+      left: cardWidth + gap,
+      behavior: "smooth",
+    });
+  }, 3000);
+
+  return () => window.clearInterval(interval);
+}, [
+  isDragging,
+  isHovered,
+  isTouching,
+  isFocused,
+  platforms.length,
+  sideCopies,
+]);
 
   // Keep the slider inside the central loop.
   function normalizeScroll() {
@@ -196,7 +266,7 @@ const titles = {
     className={`overflow-hidden bg-[#f7f5f0] py-12 text-[#19334F] sm:py-16 lg:py-20 ${className}`}
   >
     {/* Section heading */}
-    <div className="mx-auto mb-8 max-w-3xl px-5 text-center sm:mb-12">
+    <div className="mx-auto mb-4 max-w-3xl px-5 text-center sm:mb-8">
       {eyebrow && (
         <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#8b7352] sm:text-xs">
           {eyebrow}
@@ -214,26 +284,37 @@ const titles = {
     </div>
 
       {/* Infinite OTA slider */}
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-8">
         <div
-          ref={sliderRef}
-          onScroll={normalizeScroll}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onLostPointerCapture={handlePointerUp}
-          onPointerLeave={handlePointerLeave}
-          onClickCapture={handleClickCapture}
-          onDragStart={(event) => event.preventDefault()}
-          className={`
-            w-full select-none overflow-x-auto
-            overflow-y-hidden overscroll-x-none
-            [scrollbar-width:none]
-            [&::-webkit-scrollbar]:hidden
-            ${isDragging ? "cursor-grabbing" : "cursor-grab"}
-          `}
-        >
+  ref={sliderRef}
+  onMouseEnter={() => setIsHovered(true)}
+  onMouseLeave={() => setIsHovered(false)}
+  onTouchStart={() => setIsTouching(true)}
+  onTouchEnd={() => setIsTouching(false)}
+  onTouchCancel={() => setIsTouching(false)}
+  onFocusCapture={() => setIsFocused(true)}
+  onBlurCapture={(event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsFocused(false);
+    }
+  }}
+  onScroll={normalizeScroll}
+  onPointerDown={handlePointerDown}
+  onPointerMove={handlePointerMove}
+  onPointerUp={handlePointerUp}
+  onPointerCancel={handlePointerUp}
+  onLostPointerCapture={handlePointerUp}
+  onPointerLeave={handlePointerLeave}
+  onClickCapture={handleClickCapture}
+  onDragStart={(event) => event.preventDefault()}
+  className={`
+    w-full select-none overflow-x-auto
+    overflow-y-hidden overscroll-x-none
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
+    ${isDragging ? "cursor-grabbing" : "cursor-grab"}
+  `}
+>
           <div className="flex w-max py-4">
             {Array.from(
               { length: totalCopies },
@@ -247,56 +328,51 @@ const titles = {
                     aria-hidden={!isOriginal || undefined}
                     className="flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6 lg:gap-8 lg:pr-8"
                   >
-                    {platforms.map((platform) => (
-                      <li
-                        key={platform.id}
-                        className="w-[145px] shrink-0 sm:w-[175px] lg:w-[200px]"
-                      >
-                        <a
-                          href={platform.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          draggable={false}
-                          tabIndex={isOriginal ? 0 : -1}
-                          aria-label={platform.name}
-                          className="
-                            group flex h-[85px] w-full
-                            cursor-inherit items-center
-                            justify-center border
-                            border-[#dec7a6] bg-white
-                            px-6 py-4
-                            transition-all duration-300
-                            hover:border-[#b69d79]
-                            hover:shadow-[0_6px_20px_#10273d0d]
-                            focus-visible:outline-2
-                            focus-visible:outline-offset-[-2px]
-                            focus-visible:outline-[#19334F]
-                            motion-reduce:transition-none
-                            sm:h-[100px]
-                            lg:h-[110px]
-                          "
-                        >
-                          <Image
-                            src={platform.logo}
-                            alt=""
-                            width={platform.logoWidth}
-                            height={platform.logoHeight}
-                            draggable={false}
-                            unoptimized
-                            className="
-                              pointer-events-none
-                              h-auto max-h-10 w-auto
-                              max-w-full object-contain
-                              transition-transform duration-300
-                              group-hover:scale-105
-                              motion-reduce:transform-none
-                              motion-reduce:transition-none
-                              sm:max-h-12
-                            "
-                          />
-                        </a>
-                      </li>
-                    ))}
+                  {platforms.map((platform) => (
+  <li
+    key={platform.id}
+    className="w-[145px] shrink-0 sm:w-[175px] lg:w-[200px]"
+  >
+    <a
+      href={platform.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      draggable={false}
+      tabIndex={isOriginal ? 0 : -1}
+      aria-label={platform.name}
+      className="
+        group flex h-[85px] w-full
+        cursor-inherit items-center
+        justify-center
+        px-3 py-3
+        focus-visible:outline-2
+        focus-visible:outline-offset-[-2px]
+        focus-visible:outline-[#19334F]
+        sm:h-[100px]
+        lg:h-[110px]
+      "
+    >
+<Image
+  src={platform.logo}
+  alt=""
+  width={platform.logoWidth}
+  height={platform.logoHeight}
+  draggable={false}
+  unoptimized
+  className={`
+    pointer-events-none
+    h-auto w-auto max-w-full
+    object-contain
+    transition-transform duration-300
+    group-hover:scale-110
+    motion-reduce:transform-none
+    motion-reduce:transition-none
+    ${logoSizes[platform.id] || defaultLogoSize}
+  `}
+/>
+    </a>
+  </li>
+))}
                   </ul>
                 );
               },

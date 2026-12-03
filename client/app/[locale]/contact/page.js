@@ -75,6 +75,12 @@ export default async function ContactPage({ params }) {
         </div>
       </section>
 
+       <OTAChannels
+        platforms={getReviewPlatforms()}
+        eyebrow="TEONA HOTEL"
+        title="Değerlendirme Platformları"
+      />
+
       <section className="px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-6xl text-center">
           <h2 className="font-display text-4xl font-semibold text-[#19334F] sm:text-5xl">
@@ -161,11 +167,7 @@ export default async function ContactPage({ params }) {
         </div>
       </section>
 
-       <OTAChannels
-        platforms={getReviewPlatforms()}
-        eyebrow="TEONA HOTEL"
-        title="Değerlendirme Platformları"
-      />
+      
     </main>
   );
 }

@@ -219,7 +219,13 @@ export default async function RoomDetailPage({ params, roomKey }) {
         </div>
       </section>
 
-      <section className="bg-[#F7F5F1] px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+         <OTAChannels
+        platforms={getReviewPlatforms()}
+        eyebrow="TEONA HOTEL"
+        title="Değerlendirme Platformları"
+      />
+
+      <section className="bg-[#F7F5F1] px-5 py-8 sm:px-8 lg:px-10 lg:pt-10 lg:pb-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <article className="bg-white px-7 py-10 sm:px-10 lg:px-14 lg:py-14">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#a78b63]">
@@ -305,11 +311,7 @@ export default async function RoomDetailPage({ params, roomKey }) {
         </div>
       </section>
 
-        <OTAChannels
-        platforms={getReviewPlatforms()}
-        eyebrow="TEONA HOTEL"
-        title="Değerlendirme Platformları"
-      />
+     
     </main>
   );
 }

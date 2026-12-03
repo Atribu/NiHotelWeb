@@ -148,7 +148,13 @@ export default async function RoomsPage({ params }) {
         </div>
       </section>
 
-      <section className="bg-[#F7F5F1] py-14 sm:py-20 lg:py-24">
+        <OTAChannels
+                    platforms={getReviewPlatforms()}
+                    eyebrow="TEONA HOTEL"
+                    title=""
+                  />
+
+      <section className="bg-[#F7F5F1] py-2 sm:py-9 lg:py-10">
         <div className="mx-auto max-w-7xl space-y-14 px-5 sm:px-8 lg:space-y-20 lg:px-10">
           {rooms.map((room, index) => (
             <article
@@ -229,11 +235,7 @@ export default async function RoomsPage({ params }) {
         title={faq("rooms.title")}
       />
 
-      <OTAChannels
-                    platforms={getReviewPlatforms()}
-                    eyebrow="TEONA HOTEL"
-                    title=""
-                  />
+    
     </main>
   );
 }

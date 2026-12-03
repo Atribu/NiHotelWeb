@@ -45,6 +45,12 @@ export default async function AboutPage({ params }) {
         </div>
       </section>
 
+      <OTAChannels
+              platforms={getReviewPlatforms()}
+              eyebrow="TEONA HOTEL"
+              title="Değerlendirme Platformları"
+            />
+
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10 lg:py-24">
         <div className="order-2 text-center lg:order-1 lg:text-left">
           <p className="font-display text-2xl font-semibold leading-relaxed text-[#3F4650] sm:text-3xl">
@@ -113,12 +119,8 @@ export default async function AboutPage({ params }) {
         </div>
       </section>
 
-       <OTAChannels
-              platforms={getReviewPlatforms()}
-              eyebrow="TEONA HOTEL"
-              title="Değerlendirme Platformları"
-            />
-            
+       
+
     </main>
   );
 }
