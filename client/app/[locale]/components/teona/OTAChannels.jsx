@@ -6,13 +6,24 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLocale } from "next-intl";
 
 export default function OTAChannels({
   platforms = [],
-  title,
   eyebrow,
   className = "",
 }) {
+  const locale = useLocale();
+
+const titles = {
+  tr: "Bizi Online Keşfedin",
+  en: "Discover Us Online",
+  de: "Entdecken Sie uns online",
+  ru: "Откройте для себя наш отель онлайн",
+};
+
+  const title = titles[locale] || titles.tr;
+
   const sliderRef = useRef(null);
   const groupRef = useRef(null);
 
@@ -177,32 +188,30 @@ export default function OTAChannels({
 
   if (!platforms.length) return null;
 
+  
+
   return (
-    <section
-      aria-label={title || eyebrow || undefined}
-      className={`overflow-hidden bg-[#f7f5f0] py-12 text-[#19334F] sm:py-16 lg:py-20 ${className}`}
-    >
-      {/* Section heading */}
-      {(title || eyebrow) && (
-        <div className="mx-auto mb-8 max-w-3xl px-5 text-center sm:mb-12">
-          {eyebrow && (
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#8b7352] sm:text-xs">
-              {eyebrow}
-            </p>
-          )}
-
-          {title && (
-            <h2 className="mt-3 font-display text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
-              {title}
-            </h2>
-          )}
-
-          <span
-            aria-hidden="true"
-            className="mx-auto mt-5 block h-px w-12 bg-[#b69d79]"
-          />
-        </div>
+  <section
+    aria-label={title}
+    className={`overflow-hidden bg-[#f7f5f0] py-12 text-[#19334F] sm:py-16 lg:py-20 ${className}`}
+  >
+    {/* Section heading */}
+    <div className="mx-auto mb-8 max-w-3xl px-5 text-center sm:mb-12">
+      {eyebrow && (
+        <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#8b7352] sm:text-xs">
+          {eyebrow}
+        </p>
       )}
+
+      <h2 className="mt-3 font-display text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
+        {title}
+      </h2>
+
+      <span
+        aria-hidden="true"
+        className="mx-auto mt-5 block h-px w-12 bg-[#b69d79]"
+      />
+    </div>
 
       {/* Infinite OTA slider */}
       <div className="mx-auto max-w-7xl px-5 sm:px-8">

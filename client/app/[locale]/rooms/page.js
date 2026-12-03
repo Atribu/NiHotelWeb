@@ -232,7 +232,7 @@ export default async function RoomsPage({ params }) {
       <OTAChannels
                     platforms={getReviewPlatforms()}
                     eyebrow="TEONA HOTEL"
-                    title="Değerlendirme Platformları"
+                    title=""
                   />
     </main>
   );
