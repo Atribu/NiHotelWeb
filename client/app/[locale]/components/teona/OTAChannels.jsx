@@ -10,21 +10,22 @@ import {
 import { useLocale } from "next-intl";
 
 const logoSizes = {
-  google: "max-h-8 sm:max-h-10 lg:max-h-11",
-  booking: "max-h-14 sm:max-h-16 lg:max-h-20",
-  expedia: "max-h-10 sm:max-h-12 lg:max-h-13",
-  etstur: "max-h-10 sm:max-h-12 lg:max-h-14",
-  airbnb: "max-h-10 sm:max-h-12 lg:max-h-16",
-  tatilsepeti: "max-h-14 sm:max-h-16 lg:max-h-20",
-  tatilbudur: "max-h-12 sm:max-h-14 lg:max-h-16",
-  otelz: "max-h-7 sm:max-h-8 lg:max-h-10",
-  enuygun: "max-h-12 sm:max-h-14 lg:max-h-18",
-  setur: "max-h-10 sm:max-h-12 lg:max-h-16",
-  jolly: "max-h-12 sm:max-h-14 lg:max-h-16",
-  sorgulamax: "max-h-12 sm:max-h-14 lg:max-h-16",
+  google: "h-[32px] sm:h-[36px] lg:h-[40px]",
+  booking: "h-[56px] sm:h-[64px] lg:h-[80px]",
+  expedia: "h-[36px] sm:h-[40px] lg:h-[40px]",
+  etstur: "h-[40px] sm:h-[44px] lg:h-[48px]",
+  airbnb: "h-[40px] sm:h-[44px] lg:h-[44px]",
+  tatilsepeti: "h-[48px] sm:h-[52px] lg:h-[52px]",
+  tatilbudur: "h-[48px] sm:h-[52px] lg:h-[56px]",
+  otelz: "h-[24px] sm:h-[28px] lg:h-[32px]",
+  enuygun: "h-[28px] sm:h-[36px] lg:h-[36px]",
+  setur: "h-[28px] sm:h-[32px] lg:h-[36px]",
+  jolly: "h-[48px] sm:h-[52px] lg:h-[56px]",
+  sorgulamax: "h-[48px] sm:h-[56px] lg:h-[64px]",
 };
 
-const defaultLogoSize = "max-h-14 sm:max-h-16 lg:max-h-[72px]";
+const defaultLogoSize =
+  "h-[56px] sm:h-[64px] lg:h-[72px]";
 
 export default function OTAChannels({
   platforms = [],
@@ -326,12 +327,12 @@ useEffect(() => {
                     key={copyIndex}
                     ref={isOriginal ? groupRef : undefined}
                     aria-hidden={!isOriginal || undefined}
-                    className="flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6 lg:gap-8 lg:pr-8"
+                    className="flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6 lg:gap-10 lg:pr-8"
                   >
                   {platforms.map((platform) => (
   <li
     key={platform.id}
-    className="w-[145px] shrink-0 sm:w-[175px] lg:w-[200px]"
+    className="w-[145px] shrink-0 sm:w-[175px] lg:w-[190px]"
   >
     <a
       href={platform.href}
