@@ -21,6 +21,9 @@ import { faqStructuredData } from "@/lib/structuredData";
 import BookingBar from "../components/teona/BookingBar";
 import FaqSection from "../components/teona/FaqSection";
 import JsonLd from "../components/teona/JsonLd";
+import OTAChannels from "../components/teona/OTAChannels";
+import { getReviewPlatforms } from "@/lib/reviewPlatforms";
+import OTAReviewChannels from "../components/teona/OTAReviewChannels";
 
 const roomLinks = [
   {
@@ -200,6 +203,12 @@ export default async function IzmitLandingPage({ params }) {
         <BookingBar embedded source={`seo_landing_${landing}`} />
       </div>
 
+       <OTAChannels
+        platforms={getReviewPlatforms()}
+        eyebrow="TEONA HOTEL"
+        title="Değerlendirme Platformları"
+      />
+
       <section className="border-b border-black/10 bg-white">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-[#19334F]/12 lg:grid-cols-4">
           {benefits.map(({ icon: Icon, label, value }) => (
@@ -376,6 +385,8 @@ export default async function IzmitLandingPage({ params }) {
           </div>
         </div>
       </section>
+
+      <OTAReviewChannels platforms={getReviewPlatforms()} />
     </main>
   );
 }
