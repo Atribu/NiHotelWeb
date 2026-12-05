@@ -178,6 +178,16 @@ export default function TeonaAssistant() {
     return url.toString();
   }, [locale]);
 
+  // Automatically scroll to the latest message.
+useEffect(() => {
+  if (!isOpen) return;
+
+  scrollAreaRef.current?.scrollTo({
+    top: scrollAreaRef.current.scrollHeight,
+    behavior: "smooth",
+  });
+}, [isOpen, isSending, messages]);
+
 useEffect(() => {
   if (!isOpen || !shouldFocusInputRef.current) {
     return;

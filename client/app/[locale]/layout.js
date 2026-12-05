@@ -113,10 +113,8 @@ export default async function LocaleLayout({ children, params }) {
       .filter((namespace) => messages[namespace])
       .map((namespace) => [namespace, messages[namespace]]),
   );
-  const assistantFlag = process.env.NEXT_PUBLIC_TEONA_AI_ASSISTANT_ENABLED;
-  const assistantEnabled =
-    assistantFlag === "true" ||
-    (process.env.NODE_ENV === "development" && assistantFlag !== "false");
+const assistantEnabled =
+  process.env.NEXT_PUBLIC_TEONA_AI_ASSISTANT_ENABLED !== "false";
 
   return (
     <html
