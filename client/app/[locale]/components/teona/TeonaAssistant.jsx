@@ -21,6 +21,9 @@ import {
   useCookieConsent,
 } from "./CookieConsentProvider";
 
+const AUTO_OPEN_DELAY = 3500;
+const AUTO_OPEN_STORAGE_KEY = "teona-assistant-auto-opened";
+
 const COPY = {
   tr: {
     title: "Teona Asistan",
@@ -146,33 +149,62 @@ export default function TeonaAssistant() {
   ]);
   const scrollAreaRef = useRef(null);
   const inputRef = useRef(null);
+
+  const shouldFocusInputRef = useRef(false);
+
+  useEffect(() => {
+  if (sessionStorage.getItem(AUTO_OPEN_STORAGE_KEY)) {
+    return;
+  }
+
+  const timeout = window.setTimeout(() => {
+    if (sessionStorage.getItem(AUTO_OPEN_STORAGE_KEY)) {
+      return;
+    }
+
+    sessionStorage.setItem(AUTO_OPEN_STORAGE_KEY, "true");
+    setIsOpen(true);
+  }, AUTO_OPEN_DELAY);
+
+  return () => {
+    window.clearTimeout(timeout);
+  };
+}, []);
+
+
   const bookingUrl = useMemo(() => {
     const url = new URL(site.bookingUrl);
     url.searchParams.set("language", locale);
     return url.toString();
   }, [locale]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    scrollAreaRef.current?.scrollTo({
-      top: scrollAreaRef.current.scrollHeight,
-      behavior: "smooth",
-    });
-  }, [isOpen, isSending, messages]);
-
-  useEffect(() => {
-    if (isOpen) {
-      window.setTimeout(() => inputRef.current?.focus(), 120);
-    }
-  }, [isOpen]);
-
-  function openAssistant() {
-    setIsOpen(true);
-    pushAnalyticsEvent("ai_assistant_open", {
-      assistant_name: "teona_assistant",
-      site_language: locale,
-    });
+useEffect(() => {
+  if (!isOpen || !shouldFocusInputRef.current) {
+    return;
   }
+
+  const timeout = window.setTimeout(() => {
+    inputRef.current?.focus({ preventScroll: true });
+    shouldFocusInputRef.current = false;
+  }, 120);
+
+  return () => {
+    window.clearTimeout(timeout);
+    shouldFocusInputRef.current = false;
+  };
+}, [isOpen]);
+
+function openAssistant() {
+  sessionStorage.setItem(AUTO_OPEN_STORAGE_KEY, "true");
+
+  shouldFocusInputRef.current = true;
+  setIsOpen(true);
+
+  pushAnalyticsEvent("ai_assistant_open", {
+    assistant_name: "teona_assistant",
+    site_language: locale,
+  });
+}
 
   async function sendMessage(rawMessage) {
     const message = rawMessage.trim();

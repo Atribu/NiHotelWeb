@@ -7,6 +7,7 @@ import { useCookieConsent } from "./CookieConsentProvider";
 
 const CONNEXEASE_INTEGRATION_ID = "4f1a355a-e8ea-4773-a781-24132afb3f6d";
 const CONNEXEASE_WIDGET_INTEGRATION_ID = "6a58ae2f153f6ba0e8916e07";
+const AUTO_OPEN_DELAY = 3500;
 
 const messageIconUrl = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 58 58">
@@ -181,11 +182,16 @@ export default function ConnexeaseLiveChat({ launcherVisible = true }) {
       return false;
     }
 
-    function openLiveChat() {
-      if (!tryOpenLiveChat()) {
-        window.__teonaConnexeaseOpenWhenReady = true;
-      }
-    }
+function openLiveChat() {
+  sessionStorage.setItem(
+    "teona-livechat-auto-opened",
+    "true"
+  );
+
+  if (!tryOpenLiveChat()) {
+    window.__teonaConnexeaseOpenWhenReady = true;
+  }
+}
 
     function syncLiveChatLayout() {
       const iframe = document.getElementById("web-messenger-container");
@@ -302,7 +308,26 @@ export default function ConnexeaseLiveChat({ launcherVisible = true }) {
     window.addEventListener("teona-connexease-ready", syncLiveChatLayout);
     syncLiveChatLayout();
 
+const autoOpenTimeout = window.setTimeout(() => {
+  if (!launcherVisible) {
+    return;
+  }
+
+  const hasAutoOpened = sessionStorage.getItem(
+    "teona-livechat-auto-opened"
+  );
+
+  if (hasAutoOpened) {
+    return;
+  }
+
+  openLiveChat();
+
+}, AUTO_OPEN_DELAY);
+
     return () => {
+       window.clearTimeout(autoOpenTimeout);
+
       launcher?.removeEventListener("click", openLiveChat);
       window.removeEventListener("teona-connexease-open", openLiveChat);
       window.clearInterval(interval);
@@ -327,7 +352,7 @@ export default function ConnexeaseLiveChat({ launcherVisible = true }) {
       window.__teonaConnexeaseLiveChatStarted = false;
       window.__teonaConnexeaseOpenWhenReady = false;
     };
-  }, [liveSupportEnabled]);
+  }, [liveSupportEnabled, launcherVisible]);
 
   if (!liveSupportEnabled || !launcherVisible) {
     return null;
